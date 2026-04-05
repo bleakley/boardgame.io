@@ -8,7 +8,7 @@
 
 import type { CorsOptions } from 'cors';
 import IO from 'koa-socket-2';
-import type * as IOTypes from 'socket.io';
+import type IOTypes from 'socket.io';
 import type { ServerOptions as HttpsOptions } from 'https';
 import PQueue from 'p-queue';
 import { Master } from '../../master/master';
@@ -164,7 +164,7 @@ export class SocketIO {
       },
     });
 
-    (app.context as any).io = io;
+    app.context.io = io;
     io.attach(app, !!this.https, this.https);
 
     if (this.socketAdapter) {
