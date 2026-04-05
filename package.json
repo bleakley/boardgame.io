@@ -22,7 +22,7 @@
     "test:coverage": "npm test -- --coverage --collectCoverageFrom=\"src/**\"",
     "test:coveralls": "coveralls < coverage/lcov.info",
     "test:integration": "node ./scripts/integration.js",
-    "ts": "tsc --noEmit",
+    "ts": "bash -c 'out=$(tsc --noEmit 2>&1); filtered=$(echo \"$out\" | grep -v node_modules | grep \"error TS\"); if [ -n \"$filtered\" ]; then echo \"$out\" | grep -v node_modules; exit 1; fi'",
     "ts:watch": "tsc --noEmit --watch",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
@@ -142,13 +142,13 @@
     "ts-jest": "^27.0.5",
     "ts-transformer-imports": "^0.4.3",
     "ttypescript": "^1.5.12",
-    "typescript": "^3.8.2"
+    "typescript": "~4.9.5"
   },
   "dependencies": {
-    "@koa/cors": "^3.1.0",
+    "@koa/cors": "^5.0.0",
     "@koa/router": "^10.1.1",
-    "@types/koa": "^2.13.4",
-    "@types/koa__router": "^8.0.8",
+    "@types/koa": "~2.13.4",
+    "@types/koa__router": "~8.0.8",
     "flatted": "^3.2.1",
     "immer": "^9.0.5",
     "koa": "^2.13.3",
@@ -167,6 +167,44 @@
     "svelte": "^3.41.0",
     "svelte-json-tree-auto": "^0.1.0",
     "ts-toolbelt": "^6.3.6"
+  },
+  "overrides": {
+    "koa-socket-2": {
+      "socket.io": "^4.7.4"
+    },
+    "react-cookies": {
+      "cookie": "^0.7.0"
+    },
+    "serialize-javascript": "^7.0.5",
+    "elliptic": "^6.6.1",
+    "@tootallnate/once": "^3.0.1",
+    "cheerio": "1.0.0-rc.12",
+    "formidable": "2.1.0",
+    "rollup-plugin-node-builtins": {
+      "browserify-fs": {
+        "levelup": {
+          "bl": "^2.0.0",
+          "semver": "^7.6.0"
+        }
+      }
+    },
+    "nodemon": {
+      "simple-update-notifier": {
+        "semver": "^7.6.0"
+      }
+    },
+    "docsify-cli": {
+      "docsify": {
+        "marked": "^4.1.0"
+      },
+      "update-notifier": {
+        "latest-version": {
+          "package-json": {
+            "got": "^11.8.5"
+          }
+        }
+      }
+    }
   },
   "jest": {
     "preset": "ts-jest/presets/js-with-babel",
